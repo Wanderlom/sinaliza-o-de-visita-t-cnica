@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinalização de Visita Técnica</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="img/logosite.png">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="img\logo.png" alt="Logo Linx">
+        <h1>Sinalização de Visita Técnica</h1>
+    </div>
+</header>
+
+<main class="container">
+
+<section class="card">
+<h2>Preencha os dados da visita</h2>
+
+<form id="visitaForm">
+
+<input 
+    type="text" 
+    id="caso" 
+    placeholder="Número do Caso (8 dígitos)"
+    maxlength="8"
+    pattern="\d{8}"
+    inputmode="numeric"
+    required
+>
+<input type="text" id="unidade" placeholder="Unidade" required>
+<input type="date" id="data" required>
+<input type="time" id="hora" required>
+<textarea id="motivo" placeholder="Motivo da visita" required></textarea>
+
+<h3>Dados do Técnico</h3>
+
+<input type="text" id="tecnico" placeholder="Nome do Técnico" required>
+<input type="text" id="rg" placeholder="RG" required>
+<input type="text" id="cpf" placeholder="CPF" required>
+
+<button type="submit">Gerar Sinalização</button>
+
+</form>
+
+</section>
+
+<section class="card" id="resultadoCard"><h2>Texto Gerado</h2>
+<textarea id="resultado" rows="10"></textarea>
+<button onclick="copiarTexto()">Copiar Texto</button>
+</section>
+
+</main>
+
+<script>
+
+document.getElementById("visitaForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const caso = document.getElementById("caso").value;
+    const unidade = document.getElementById("unidade").value;
+    const data = document.getElementById("data").value;
+    const hora = document.getElementById("hora").value;
+    const motivo = document.getElementById("motivo").value;
+    const tecnico = document.getElementById("tecnico").value;
+    const rg = document.getElementById("rg").value;
+    const cpf = document.getElementById("cpf").value;
+
+    const hoje = new Date();
+    const horaAtual = hoje.getHours();
+    const saudacao = horaAtual < 12 ? "bom dia" : "boa tarde";
+
+    const dataFormatada = new Date(data).toLocaleDateString("pt-BR");
+
+    const texto = 
+`📢 Prezados, ${saudacao}
+
+Informamos que dia ${dataFormatada} às ${hora}, será realizada uma 🛠️ visita técnica na unidade ${unidade} para verificação de ${motivo} na unidade ⚙️.
+
+👨‍🔧 Técnico responsável:
+${tecnico} – RG: ${rg} | CPF: ${cpf}
+
+📄 Número do caso: ${caso}
+
+Solicitamos, por gentileza, a liberação do técnico acima mencionado para a realização do atendimento.
+
+📡✨🔧.`;
+
+    document.getElementById("resultado").value = texto;
+    document.getElementById("resultadoCard").classList.add("ativo");});
+
+function copiarTexto(){
+    const texto = document.getElementById("resultado");
+    texto.select();
+    document.execCommand("copy");
+    alert("Texto copiado com sucesso!");
+}
+
+</script>
+
+</body>
+</html>

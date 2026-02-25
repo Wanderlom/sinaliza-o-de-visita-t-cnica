@@ -1,0 +1,170 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background-color: #f3f4f6;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #4b0082, #8a2be2);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo img {
+    height: 50px;
+}
+
+.logo h1 {
+    color: white;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.card h2 {
+    margin-bottom: 30px;
+    color: #4b0082;
+    font-weight: 600;
+}
+
+/* BUTTONS */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.button-group button {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #4b0082, #8a2be2);
+    color: white;
+    transition: 0.3s ease;
+}
+
+.button-group button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* RESPONSIVO */
+@media (min-width: 768px) {
+
+    .logo h1 {
+        font-size: 26px;
+    }
+
+    .button-group {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .button-group button {
+        width: 300px;
+    }
+
+    /* FORM */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.form-group label {
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+form h3 {
+    margin-top: 20px;
+    color: #4b0082;
+}
+
+button {
+    margin-top: 20px;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4b0082, #8a2be2);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* ANIMAÇÃO DO RESULTADO */
+#resultadoCard {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+#resultadoCard.ativo {
+    max-height: 1000px; /* espaço suficiente para expandir */
+    opacity: 1;
+    margin-top: 30px;
+}
+
+#resultado {
+    width: 100%;
+    min-height: 250px;
+    resize: vertical;
+    font-size: 14px;
+    line-height: 1.6;
+}
+}
