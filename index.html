@@ -75,7 +75,9 @@ document.getElementById("visitaForm").addEventListener("submit", function(e){
     const horaAtual = hoje.getHours();
     const saudacao = horaAtual < 12 ? "bom dia" : "boa tarde";
 
-    const dataFormatada = new Date(data).toLocaleDateString("pt-BR");
+    const [ano, mes, dia] = data.split("-");
+    const dataObj = new Date(ano, mes - 1, dia);
+    const dataFormatada = dataObj.toLocaleDateString("pt-BR");
 
     const texto = 
 `📢 Prezados, ${saudacao}
